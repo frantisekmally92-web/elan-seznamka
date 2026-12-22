@@ -38,7 +38,17 @@ small{display:block;color:#aaa;margin-top:18px;line-height:1.5}
 <section id="account">
 <h2>Vítej v ÉLAN!</h2>
 <p id="welcome"></p>
-<button class="secondary" onclick="logout()">Odhlásit se</button>
+<h2>Můj osobní profil</h2>
+
+<input id="profileName" type="text" placeholder="Jméno">
+<input id="birthDate" type="date">
+<input id="city" type="text" placeholder="Město">
+<input id="gender" type="text" placeholder="Pohlaví">
+<input id="lookingFor" type="text" placeholder="Koho hledáš?">
+<textarea id="bio" placeholder="Napiš něco o sobě"></textarea>
+
+<button onclick="saveProfile()">Uložit profil</button>
+  <button class="secondary" onclick="logout()">Odhlásit se</button>
 </section>
 
 <div id="message" aria-live="polite"></div>
@@ -117,7 +127,43 @@ function showAccount(user){
   message.textContent = "";
 }
 
-async function logout(){
+async function saveProfile(){
+  const {data:{user}, error:userError} = await client.auth.getUser();
+
+  if(userError || !user){
+    message.textContent = "Nejdříve se přihlas.";
+    return;
+  }
+
+  const profile = {
+    id: user.id,
+    display_name: document.getElementById("profileName").value.trim(),
+    birth_date: document.getElementById("birthDate").value || null,
+    city: document.getElementById("city").value.trim(),
+    gender: document.getElementById("gender").value.trim(),
+    looking_for: document.getElementById("lookingFor").value.trim(),
+    bio: document.getElementById("bio").value.trim()
+  };
+
+  if(!profile.display_name){
+    message.textContent = "Vyplň své jméno.";
+    return;
+  }
+
+  message.textContent = "Ukládám profil...";
+
+  const {error} = await client
+    .from("profiles")
+    .upsert(profile, {onConflict:"id"});
+
+  if(error){
+    message.textContent = "Chyba při ukládání: " + error.message;
+    return;
+  }
+
+  message.textContent = "Profil byl úspěšně uložen!";
+}
+  async function logout(){
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
