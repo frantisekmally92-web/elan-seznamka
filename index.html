@@ -264,7 +264,10 @@ async function logout(){
 }
 
 client.auth.getSession().then(({data})=>{
-  if(data.session) showAccount(data.session.user);
+  if(data.session){
+    showAccount(data.session.user);
+    loadProfilePhoto();
+  }
 });
 </script>
 </body>
