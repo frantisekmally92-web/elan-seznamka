@@ -134,6 +134,7 @@ function showAccount(user){
   message.textContent = "";
 }
 async function uploadProfilePhoto(){
+  alert("Funkce nahrávání se spustila!");
   const {data:{user}, error:userError} = await client.auth.getUser();
 
   if(userError || !user){
