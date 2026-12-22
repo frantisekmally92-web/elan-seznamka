@@ -144,6 +144,7 @@ async function uploadProfilePhoto(){
 
   const file = document.getElementById("profilePhoto").files[0];
   alert(file ? "Fotografie byla nalezena!" : "Fotografie nebyla vybrána!");
+  console.log("Pokračuji po kontrole fotografie");
 
   if(!file){
     message.textContent = "Nejdříve vyber fotografii.";
