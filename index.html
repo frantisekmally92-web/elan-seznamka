@@ -227,9 +227,32 @@ async function saveProfile(){
     return;
   }
 
-  message.textContent = "Profil byl úspěšně uložen!";
+    message.textContent = "Profil byl úspěšně uložen!";
 }
-  async function logout(){
+
+async function loadProfilePhoto(){
+  const {data:{user}} = await client.auth.getUser();
+
+  if(!user) return;
+
+  const {data} = await client
+    .from("profiles")
+    .select("photo_url")
+    .eq("id", user.id)
+    .single();
+
+  if(!data || !data.photo_url) return;
+
+  const {data:photo} = client.storage
+    .from("rofile-photos")
+    .getPublicUrl(data.photo_url);
+
+  const preview = document.getElementById("profilePreview");
+  preview.src = photo.publicUrl;
+  preview.style.display = "block";
+}
+
+async function logout()
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
