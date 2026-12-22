@@ -143,6 +143,7 @@ async function uploadProfilePhoto(){
   }
 
   const file = document.getElementById("profilePhoto").files[0];
+  alert(file ? "Fotografie byla nalezena!" : "Fotografie nebyla vybrána!");
 
   if(!file){
     message.textContent = "Nejdříve vyber fotografii.";
