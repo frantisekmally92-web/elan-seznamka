@@ -42,6 +42,7 @@ small{display:block;color:#aaa;margin-top:18px;line-height:1.5}
   <label for="profilePhoto">Profilová fotografie</label>
 <input
   id="profilePhoto"
+  <button onclick="uploadProfilePhoto()">Nahrát fotografii</button>
   type="file"
   accept="image/jpeg,image/png,image/webp"
 >
@@ -132,7 +133,57 @@ function showAccount(user){
     "Jsi přihlášen/a jako " + user.email;
   message.textContent = "";
 }
+async function uploadProfilePhoto(){
+  const {data:{user}, error:userError} = await client.auth.getUser();
 
+  if(userError || !user){
+    message.textContent = "Nejdříve se přihlas.";
+    return;
+  }
+
+  const file = document.getElementById("profilePhoto").files[0];
+
+  if(!file){
+    message.textContent = "Nejdříve vyber fotografii.";
+    return;
+  }
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    message.textContent = "Použij JPG, PNG nebo WEBP.";
+    return;
+  }
+
+  if(file.size > 5 * 1024 * 1024){
+    message.textContent = "Fotografie může mít maximálně 5 MB.";
+    return;
+  }
+
+  const extension = file.type.split("/")[1].replace("jpeg","jpg");
+  const path = user.id + "/" + Date.now() + "." + extension;
+
+  message.textContent = "Nahrávám fotografii...";
+
+  const {error:uploadError} = await client.storage
+    .from("profile-photos")
+    .upload(path, file, {contentType:file.type});
+
+  if(uploadError){
+    message.textContent = "Chyba při nahrávání: " + uploadError.message;
+    return;
+  }
+
+  const {error:profileError} = await client
+    .from("profiles")
+    .update({photo_url:path})
+    .eq("id",user.id);
+
+  if(profileError){
+    message.textContent = "Fotografie se nahrála, ale profil se nepodařilo aktualizovat: " + profileError.message;
+    return;
+  }
+
+  message.textContent = "Profilová fotografie byla úspěšně nahrána!";
+}
 async function saveProfile(){
   const {data:{user}, error:userError} = await client.auth.getUser();
 
