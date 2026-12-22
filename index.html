@@ -252,7 +252,7 @@ async function loadProfilePhoto(){
   preview.style.display = "block";
 }
 
-async function logout()
+async function logout(){
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
