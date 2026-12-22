@@ -164,7 +164,7 @@ async function uploadProfilePhoto(){
   message.textContent = "Nahrávám fotografii...";
 
   const {error:uploadError} = await client.storage
-    .from("profile-photos")
+    .from("rofile-photos")
     .upload(path, file, {contentType:file.type});
 
   if(uploadError){
