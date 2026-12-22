@@ -136,6 +136,7 @@ function showAccount(user){
 async function uploadProfilePhoto(){
   alert("Funkce nahrávání se spustila!");
   const {data:{user}, error:userError} = await client.auth.getUser();
+  alert("Ověření přihlášení proběhlo.");
 
   if(userError || !user){
     message.textContent = "Nejdříve se přihlas.";
