@@ -203,6 +203,13 @@ if(urlError){
 const preview = document.getElementById("profilePreview");
 preview.src = photoData.signedUrl;
 preview.style.display = "block";
+  preview.onerror = function(){
+  message.textContent = "Obrázek se nepodařilo načíst.";
+};
+
+preview.onload = function(){
+  message.textContent = "Fotografie se zobrazuje správně!";
+};
 
 message.textContent = "Profilová fotografie byla úspěšně nahrána!";
 }
