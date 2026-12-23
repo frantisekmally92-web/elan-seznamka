@@ -201,7 +201,7 @@ if(urlError){
 }
 
 const preview = document.getElementById("profilePreview");
-preview.src = photoData.publicUrl;
+preview.src = photoData.signedUrl;
 preview.style.display = "block";
 
 message.textContent = "Profilová fotografie byla úspěšně nahrána!";
