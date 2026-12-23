@@ -191,7 +191,15 @@ async function uploadProfilePhoto(){
     return;
   }
 
-  message.textContent = "Profilová fotografie byla úspěšně nahrána!";
+  const {data:photoData} = client.storage
+  .from("rofile-photos")
+  .getPublicUrl(path);
+
+const preview = document.getElementById("profilePreview");
+preview.src = photoData.publicUrl;
+preview.style.display = "block";
+
+message.textContent = "Profilová fotografie byla úspěšně nahrána!";
 }
 async function saveProfile(){
   const {data:{user}, error:userError} = await client.auth.getUser();
