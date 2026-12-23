@@ -278,7 +278,74 @@ async function loadProfilePhoto(){
   preview.style.display = "block";
 }
 
-async function logout(){
+
+  async function loadProfiles(){
+  const profilesList = document.getElementById("profilesList");
+  profilesList.textContent = "Načítám profily...";
+
+  const {data:{user}, error:userError} = await client.auth.getUser();
+
+  if(userError || !user){
+    profilesList.textContent = "Nejdříve se přihlas.";
+    return;
+  }
+
+  const {data:profiles, error} = await client
+    .from("profiles")
+    .select("id, display_name, bio, city, gender, looking_for, photo_url")
+    .neq("id", user.id);
+
+  if(error){
+    profilesList.textContent = "Chyba při načítání: " + error.message;
+    return;
+  }
+
+  profilesList.replaceChildren();
+
+  if(!profiles || profiles.length === 0){
+    profilesList.textContent = "Zatím tu nejsou žádné další profily.";
+    return;
+  }
+
+  for(const profile of profiles){
+    const card = document.createElement("div");
+    card.style.padding = "15px";
+    card.style.margin = "15px 0";
+    card.style.border = "1px solid #b89b55";
+    card.style.borderRadius = "12px";
+
+    if(profile.photo_url){
+      const {data:photo, error:photoError} = await client.storage
+        .from("rofile-photos")
+        .createSignedUrl(profile.photo_url, 3600);
+
+      if(!photoError && photo){
+        const img = document.createElement("img");
+        img.src = photo.signedUrl;
+        img.alt = "Profilová fotografie";
+        img.style.width = "120px";
+        img.style.height = "120px";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "50%";
+        card.appendChild(img);
+      }
+    }
+
+    const name = document.createElement("h3");
+    name.textContent = profile.display_name || "Člen ÉLAN";
+    card.appendChild(name);
+
+    for(const value of [profile.city, profile.bio, profile.looking_for]){
+      if(value){
+        const p = document.createElement("p");
+        p.textContent = value;
+        card.appendChild(p);
+      }
+    }
+
+    profilesList.appendChild(card);
+  }
+  }async function logout(){
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
