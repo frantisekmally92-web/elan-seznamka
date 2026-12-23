@@ -373,7 +373,8 @@ card.appendChild(likeButton);
   }
 
   alert("To se mi líbí bylo uloženo! ❤️");
-  }async function logout(){
+  }
+  async function logout(){
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
