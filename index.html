@@ -343,7 +343,12 @@ async function loadProfilePhoto(){
       }
     }
 
-    profilesList.appendChild(card);
+  const likeButton = document.createElement("button");
+likeButton.textContent = "❤️ To se mi líbí";
+likeButton.onclick = () => likeProfile(profile.id);
+card.appendChild(likeButton); 
+  profilesList.appendChild(card);
+    
   }
   }async function logout(){
   const {error} = await client.auth.signOut();
