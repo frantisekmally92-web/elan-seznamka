@@ -351,7 +351,29 @@ card.appendChild(likeButton);
     
   }
   }
-  async function logout(){
+  
+  async function likeProfile(profileId){
+  const {data:{user}} = await client.auth.getUser();
+
+  if(!user){
+    alert("Nejdříve se přihlas.");
+    return;
+  }
+
+  const {error} = await client
+    .from("likes")
+    .insert({
+      user_id: user.id,
+      liked_user_id: profileId
+    });
+
+  if(error){
+    alert("Líbí se mi nepodařilo uložit: " + error.message);
+    return;
+  }
+
+  alert("To se mi líbí bylo uloženo! ❤️");
+  }async function logout(){
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
