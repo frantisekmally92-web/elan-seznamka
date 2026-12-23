@@ -350,7 +350,8 @@ card.appendChild(likeButton);
   profilesList.appendChild(card);
     
   }
-  }async function logout(){
+  }
+  async function logout(){
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
