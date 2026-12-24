@@ -347,11 +347,8 @@ async function loadProfilePhoto(){
 likeButton.textContent = "❤️ To se mi líbí";
 likeButton.onclick = () => likeProfile(profile.id);
 card.appendChild(likeButton); 
+  profilesList.appendChild(card);
   
-    const likeButton = document.createElement("button");
-likeButton.textContent = "❤️ To se mi líbí";
-likeButton.onclick = () => likeProfile(profile.id);
-card.appendChild(likeButton);profilesList.appendChild(card);
     
   }
   }
