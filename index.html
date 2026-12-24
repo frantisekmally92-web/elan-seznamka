@@ -369,8 +369,13 @@ card.appendChild(likeButton);
     });
 
   if(error){
-    alert("Líbí se mi nepodařilo uložit: " + error.message);
+  if(error.code === "23505"){
+    alert("Tento profil už se ti líbí. ❤️");
     return;
+  }
+
+  alert("Líbí se mi nepodařilo uložit: " + error.message);
+  return;
   }
 
   alert("To se mi líbí bylo uloženo! ❤️");
