@@ -146,7 +146,12 @@ function showAccount(user){
     "Jsi přihlášen/a jako " + user.email;
   message.textContent = "";
 }
-async function uploadProfilePhoto(){
+
+  function editProfile(){
+  document.getElementById("profileForm").style.display = "block";
+  document.getElementById("profileCard").style.display = "none";
+  document.getElementById("editProfile").style.display = "none";
+  }async function uploadProfilePhoto(){
   alert("Funkce nahrávání se spustila!");
   const {data:{user}, error:userError} = await client.auth.getUser();
   alert("Ověření přihlášení proběhlo.");
