@@ -39,7 +39,8 @@ small{display:block;color:#aaa;margin-top:18px;line-height:1.5}
 <section id="account">
 <h2>Vítej v ÉLAN!</h2>
 <p id="welcome"></p>
-<h2>Můj osobní profil</h2>
+<div id="profileForm">
+  <h2>Můj osobní profil</h2>
   <img
   id="profilePreview"
   alt="Moje profilová fotografie"
@@ -60,7 +61,8 @@ small{display:block;color:#aaa;margin-top:18px;line-height:1.5}
 <input id="lookingFor" type="text" placeholder="Koho hledáš?">
 <textarea id="bio" placeholder="Napiš něco o sobě"></textarea>
 
-<button onclick="saveProfile()">Uložit profil</button>
+<button onclick="saveProfile()">Uložit profil</button></div><div id="profileCard" style="display:none;"></div>
+<button id="editProfile" style="display:none;" onclick="editProfile()">Upravit profil</button>
   <button class="secondary" onclick="logout()">Odhlásit se</button>
 </section>
   <section id="discover">
