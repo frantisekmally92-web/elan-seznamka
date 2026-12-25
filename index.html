@@ -285,6 +285,21 @@ document.getElementById("cardLookingFor").textContent =
 
 document.getElementById("cardBio").textContent =
   document.getElementById("bio").value;
+  const birthDate = new Date(document.getElementById("birthDate").value);
+const today = new Date();
+
+let age = today.getFullYear() - birthDate.getFullYear();
+
+if (
+  today.getMonth() < birthDate.getMonth() ||
+  (today.getMonth() === birthDate.getMonth() &&
+   today.getDate() < birthDate.getDate())
+) {
+  age--;
+}
+
+document.getElementById("cardAge").textContent =
+  "Věk: " + age + " let";
 
 document.getElementById("profileForm").style.display = "none";
 document.getElementById("profileCard").style.display = "block";
