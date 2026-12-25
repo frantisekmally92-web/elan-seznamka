@@ -405,7 +405,71 @@ card.appendChild(chatButton);
     return;
   }
 
-  alert("MATCH nalezen! ID chatu: " + match.id);
+  const chatArea = document.getElementById("elanChat") || document.createElement("div");
+chatArea.id = "elanChat";
+chatArea.style.padding = "15px";
+chatArea.style.margin = "20px 0";
+chatArea.style.border = "1px solid #b89b55";
+chatArea.style.borderRadius = "12px";
+
+document.body.appendChild(chatArea);
+chatArea.replaceChildren();
+
+const title = document.createElement("h2");
+title.textContent = "💬 Soukromý chat ÉLAN";
+chatArea.appendChild(title);
+
+const messagesList = document.createElement("div");
+chatArea.appendChild(messagesList);
+
+const messageInput = document.createElement("input");
+messageInput.placeholder = "Napiš zprávu...";
+chatArea.appendChild(messageInput);
+
+const sendButton = document.createElement("button");
+sendButton.textContent = "Odeslat";
+chatArea.appendChild(sendButton);
+
+async function refreshMessages(){
+  const {data:messages, error} = await client
+    .from("messages")
+    .select("sender_id, content")
+    .eq("match_id", match.id);
+
+  if(error){
+    messagesList.textContent = "Chyba: " + error.message;
+    return;
+  }
+
+  messagesList.replaceChildren();
+
+  for(const message of messages || []){
+    const p = document.createElement("p");
+    p.textContent = (message.sender_id === user.id ? "Já: " : "Partner: ") + message.content;
+    messagesList.appendChild(p);
+  }
+}
+
+sendButton.onclick = async () => {
+  const content = messageInput.value.trim();
+  if(!content) return;
+
+  const {error} = await client.from("messages").insert({
+    match_id: match.id,
+    sender_id: user.id,
+    content: content
+  });
+
+  if(error){
+    alert("Zprávu se nepodařilo odeslat: " + error.message);
+    return;
+  }
+
+  messageInput.value = "";
+  await refreshMessages();
+};
+
+await refreshMessages();
   }
   async function logout(){
   const {error} = await client.auth.signOut();
