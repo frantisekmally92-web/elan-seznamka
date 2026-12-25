@@ -270,7 +270,21 @@ async function saveProfile(){
   }
 
     message.textContent = "Profil byl úspěšně uložen!";
-  document.getElementById("profileForm").style.display = "none";
+  
+  document.getElementById("cardName").textContent =
+  document.getElementById("profileName").value;
+
+document.getElementById("cardCity").textContent =
+  "Město: " + document.getElementById("city").value;
+
+document.getElementById("cardGender").textContent =
+  "Pohlaví: " + document.getElementById("gender").value;
+
+document.getElementById("cardLookingFor").textContent =
+  "Hledám: " + document.getElementById("lookingFor").value;
+
+document.getElementById("cardBio").textContent =
+  document.getElementById("bio").value;document.getElementById("profileForm").style.display = "none";
 document.getElementById("profileCard").style.display = "block";
 document.getElementById("editProfile").style.display = "inline-block";
 }
