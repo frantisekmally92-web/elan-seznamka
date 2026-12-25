@@ -347,7 +347,11 @@ async function loadProfilePhoto(){
 likeButton.textContent = "❤️ To se mi líbí";
 likeButton.onclick = () => likeProfile(profile.id);
 card.appendChild(likeButton); 
-  profilesList.appendChild(card);
+  const chatButton = document.createElement("button");
+chatButton.textContent = "💬 Napsat zprávu";
+chatButton.onclick = () => openChat(profile.id);
+card.appendChild(chatButton);
+    profilesList.appendChild(card);
   
     
   }
@@ -379,6 +383,29 @@ card.appendChild(likeButton);
   }
 
   alert("To se mi líbí bylo uloženo! ❤️");
+  }
+  async function openChat(otherUserId){
+  const {data:{user}} = await client.auth.getUser();
+
+  if(!user){
+    alert("Nejdříve se přihlas.");
+    return;
+  }
+
+  const {data:match, error} = await client
+    .from("matches")
+    .select("id")
+    .or(
+      `and(user1.eq.${user.id},user2.eq.${otherUserId}),and(user1.eq.${otherUserId},user2.eq.${user.id})`
+    )
+    .maybeSingle();
+
+  if(error || !match){
+    alert("Chat je dostupný až po vzájemném propojení.");
+    return;
+  }
+
+  alert("MATCH nalezen! ID chatu: " + match.id);
   }
   async function logout(){
   const {error} = await client.auth.signOut();
