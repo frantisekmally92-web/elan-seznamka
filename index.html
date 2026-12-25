@@ -256,6 +256,9 @@ async function saveProfile(){
   }
 
     message.textContent = "Profil byl úspěšně uložen!";
+  document.getElementById("profileForm").style.display = "none";
+document.getElementById("profileCard").style.display = "block";
+document.getElementById("editProfile").style.display = "inline-block";
 }
 
 async function loadProfilePhoto(){
