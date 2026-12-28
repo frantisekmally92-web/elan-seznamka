@@ -555,7 +555,11 @@ const filteredProfiles = profiles.filter(profile => {
   return cityMatch && age >= minAge && age <= maxAge;
 });
 
-  for(const profile of filteredProfiles){
+ 
+    if(filteredProfiles.length === 0){
+  profilesList.textContent = "Nikdo neodpovídá zadanému vyhledávání.";
+  return;
+    }for(const profile of filteredProfiles){
     const card = document.createElement("div");
     card.style.padding = "15px";
     card.style.margin = "15px 0";
