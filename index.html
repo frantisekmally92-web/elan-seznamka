@@ -531,6 +531,29 @@ async function loadProfilePhoto(){
     profilesList.textContent = "Zatím tu nejsou žádné další profily.";
     return;
   }
+    const cityFilter = document.getElementById("searchCity").value.trim().toLowerCase();
+const minAge = Number(document.getElementById("minAge").value) || 18;
+const maxAge = Number(document.getElementById("maxAge").value) || 120;
+
+const filteredProfiles = profiles.filter(profile => {
+  const birth = new Date(profile.birth_date);
+  const today = new Date();
+
+  let age = today.getFullYear() - birth.getFullYear();
+
+  if (
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+     today.getDate() < birth.getDate())
+  ) {
+    age--;
+  }
+
+  const cityMatch = !cityFilter ||
+    (profile.city || "").toLowerCase().includes(cityFilter);
+
+  return cityMatch && age >= minAge && age <= maxAge;
+});
 
   for(const profile of profiles){
     const card = document.createElement("div");
