@@ -270,6 +270,12 @@ async function saveProfile(){
   }
 
     message.textContent = "Profil byl úspěšně uložen!";
+  const preview = document.getElementById("profilePreview");
+const cardPhoto = document.getElementById("cardPhoto");
+
+if (preview.src) {
+  cardPhoto.src = preview.src;
+}
   
   document.getElementById("cardName").textContent =
   document.getElementById("profileName").value;
