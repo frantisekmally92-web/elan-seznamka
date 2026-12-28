@@ -517,7 +517,7 @@ async function loadProfilePhoto(){
 
   const {data:profiles, error} = await client
     .from("profiles")
-    .select("id, display_name, bio, city, gender, looking_for, photo_url")
+    .select("id, display_name, bio, city, gender, looking_for, photo_url, birth_date")
     .neq("id", user.id);
 
   if(error){
