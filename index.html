@@ -774,6 +774,12 @@ sendButton.textContent = "Odeslat";
 chatArea.appendChild(sendButton);
 
 async function refreshMessages(){
+  await client
+  .from("messages")
+  .update({read_at: new Date().toISOString()})
+  .eq("match_id", match.id)
+  .neq("sender_id", user.id)
+  .is("read_at", null);
   const {data:messages, error} = await client
     .from("messages")
     .select("sender_id, content")
