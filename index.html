@@ -888,7 +888,7 @@ async function loadConversations(){
   for(const match of matches){
     const otherUserId = match.user1 === user.id ? match.user2 : match.user1;
 
-    const {data:profile} = await client
+    const {data:profile, error:profileError} = await client
       .from("profiles")
       .select("id, display_name, city")
       .eq("id", otherUserId)
