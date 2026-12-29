@@ -640,6 +640,24 @@ const filteredProfiles = profiles.filter(profile => {
     const name = document.createElement("h3");
     name.textContent = profile.display_name || "Člen ÉLAN";
     card.appendChild(name);
+      if(profile.birth_date){
+  const birth = new Date(profile.birth_date);
+  const today = new Date();
+
+  let age = today.getFullYear() - birth.getFullYear();
+
+  if(
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+     today.getDate() < birth.getDate())
+  ){
+    age--;
+  }
+
+  const ageText = document.createElement("p");
+  ageText.textContent = age + " let";
+  card.appendChild(ageText);
+      }
 
     for(const value of [profile.city, profile.bio, profile.looking_for]){
       if(value){
