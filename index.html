@@ -919,6 +919,30 @@ async function loadConversations(){
     list.appendChild(card);
     }
 }
+  async function loadUnreadCount(){
+  const {data:{user}} = await client.auth.getUser();
+  if(!user) return;
+
+  const {count, error} = await client
+    .from("messages")
+    .select("*", {count:"exact", head:true})
+    .neq("sender_id", user.id)
+    .is("read_at", null);
+
+  if(error){
+    console.log(error.message);
+    return;
+  }
+
+  const badge = document.getElementById("unreadBadge");
+
+  if(count > 0){
+    badge.textContent = count;
+    badge.style.display = "inline-block";
+  } else {
+    badge.style.display = "none";
+  }
+  }
 
 async function loadMatches(){
   const {data:{user}} = await client.auth.getUser();
