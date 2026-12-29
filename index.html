@@ -728,7 +728,60 @@ sendButton.onclick = async () => {
 
 await refreshMessages();
   }
-  async function logout(){
+  
+  async function loadMatches(){
+  const {data:{user}} = await client.auth.getUser();
+
+  if(!user){
+    alert("Nejdříve se přihlas.");
+    return;
+  }
+
+  const matchesList = document.getElementById("matchesList");
+  matchesList.textContent = "Načítám tvoje shody...";
+
+  const {data:matches, error} = await client
+    .from("matches")
+    .select("id, user1, user2")
+    .or(`user1.eq.${user.id},user2.eq.${user.id}`);
+
+  if(error){
+    matchesList.textContent = "Shody se nepodařilo načíst: " + error.message;
+    return;
+  }
+
+  if(!matches || matches.length === 0){
+    matchesList.textContent = "Zatím nemáš žádné shody. ❤️";
+    return;
+  }
+
+  matchesList.innerHTML = "";
+
+  for(const match of matches){
+    const otherUserId = match.user1 === user.id
+      ? match.user2
+      : match.user1;
+
+    const {data:profile, error:profileError} = await client
+      .from("profiles")
+      .select("id, display_name, city")
+      .eq("id", otherUserId)
+      .maybeSingle();
+
+    if(profileError || !profile) continue;
+
+    const card = document.createElement("div");
+    card.textContent = "❤️ " + profile.display_name +
+      (profile.city ? " – " + profile.city : "");
+
+    const chatButton = document.createElement("button");
+    chatButton.textContent = "💬 Napsat zprávu";
+    chatButton.onclick = () => openChat(otherUserId);
+
+    card.appendChild(chatButton);
+    matchesList.appendChild(card);
+  }
+  }async function logout(){
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
