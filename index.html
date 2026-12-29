@@ -896,8 +896,10 @@ await refreshMessages();
 
     card.appendChild(button);
     list.appendChild(card);
-  }
-  }}async function loadMatches(){
+    }
+}
+
+async function loadMatches(){
   const {data:{user}} = await client.auth.getUser();
 
   if(!user){
