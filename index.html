@@ -894,7 +894,10 @@ async function loadConversations(){
       .eq("id", otherUserId)
       .maybeSingle();
 
-    if(!profile) continue;
+    if(!profile){
+  list.textContent = "Profil se nepodařilo načíst: " + (profileError?.message || "Profil nebyl nalezen.");
+  return;
+    }
 
     const card = document.createElement("div");
     card.textContent = "💬 " + profile.display_name +
