@@ -243,6 +243,12 @@ small {
   <div id="matchesList"></div>
   <button onclick="loadMatches()">Zobrazit moje shody</button>
   </section>
+  <nav class="bottom-nav">
+  <button onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">🔍 Objevuj</button>
+  <button onclick="document.getElementById('myMatches').scrollIntoView({behavior:'smooth'})">❤️ Shody</button>
+  <button onclick="document.getElementById('myMatches').scrollIntoView({behavior:'smooth'})">💬 Chat</button>
+  <button onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">👤 Profil</button>
+  </nav>
 
 <div id="message" aria-live="polite"></div>
 <small>ÉLAN je určen pouze osobám starším 18 let.</small>
