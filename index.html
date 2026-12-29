@@ -748,6 +748,15 @@ chatArea.style.borderRadius = "12px";
 
 document.body.appendChild(chatArea);
 chatArea.replaceChildren();
+    const closeButton = document.createElement("button");
+closeButton.textContent = "✖ Zavřít chat";
+closeButton.style.background = "#702d3c";
+closeButton.style.color = "white";
+closeButton.style.padding = "10px 18px";
+closeButton.style.borderRadius = "20px";
+closeButton.onclick = () => chatArea.remove();
+
+chatArea.appendChild(closeButton);
 
 const title = document.createElement("h2");
 title.textContent = "💬 Soukromý chat ÉLAN";
