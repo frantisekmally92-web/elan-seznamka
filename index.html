@@ -299,7 +299,9 @@ main {
   </section><nav class="bottom-nav">
   <button onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">🔍 Objevuj</button>
   <button onclick="document.getElementById('myMatches').scrollIntoView({behavior:'smooth'})">❤️ Shody</button>
-  <button type="button" onclick="loadConversations(); document.getElementById('myMessages').scrollIntoView({behavior:'smooth'})">💬 Chat</button>
+  <button type="button" onclick="loadConversations(); document.getElementById('myMessages').scrollIntoView({behavior:'smooth'})">
+  💬 Chat <span id="unreadBadge" style="background:#c62828;color:white;border-radius:50%;padding:2px 7px;display:none;">0</span>
+  </button>
   <button onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">👤 Profil</button>
   </nav>
 
