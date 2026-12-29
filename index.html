@@ -955,20 +955,68 @@ async function loadConversations(){
     badge.style.display = "none";
   }
   }
-  async function enableNotifications(){
-  if(!("Notification" in window)){
-    alert("Tento prohlížeč oznámení nepodporuje.");
-    return;
-  }
+  function urlBase64ToUint8Array(base64String) {
+  const padding = "=".repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding)
+    .replace(/-/g, "+")
+    .replace(/_/g, "/");
 
-  const permission = await Notification.requestPermission();
+  const rawData = window.atob(base64);
+  return Uint8Array.from(rawData, c => c.charCodeAt(0));
+}
 
-  if(permission === "granted"){
-    alert("Oznámení jsou povolena! ❤️");
-  } else {
-    alert("Oznámení nebyla povolena.");
+async function enableNotifications() {
+  try {
+    if (!("serviceWorker" in navigator) ||
+        !("PushManager" in window)) {
+      alert("Tento prohlížeč push oznámení nepodporuje.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      alert("Oznámení nebyla povolena.");
+      return;
+    }
+
+    const { data: { user }, error: userError } =
+      await client.auth.getUser();
+
+    if (userError || !user) {
+      alert("Nejdříve se přihlas.");
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.ready;
+
+    const subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(
+        "SEM_VLOŽ_PUBLIC_KEY"
+      )
+    });
+
+    const keys = subscription.toJSON().keys;
+
+    const { error } = await client
+      .from("push_subscriptions")
+      .insert({
+        user_id: user.id,
+        endpoint: subscription.endpoint,
+        p256dh: keys.p256dh,
+        auth: keys.auth
+      });
+
+    if (error) throw error;
+
+    alert("Telefon je zaregistrován pro oznámení! ❤️");
+
+  } catch (error) {
+    console.error(error);
+    alert("Registrace oznámení se nezdařila: " + error.message);
   }
-  }
+}
 
 async function loadMatches(){
   const {data:{user}} = await client.auth.getUser();
