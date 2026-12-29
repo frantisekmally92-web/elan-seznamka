@@ -1014,6 +1014,8 @@ client.auth.getSession().then(({data})=>{
     loadProfilePhoto();
   }
 });
+  loadUnreadCount();
+setInterval(loadUnreadCount, 10000);
 </script>
 </body>
 </html>
