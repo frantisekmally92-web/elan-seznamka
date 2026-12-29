@@ -202,6 +202,15 @@ main {
   padding-bottom: 110px;
 }}</style>
 </head>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .then(() => console.log("ELÁN Service Worker aktivní"))
+      .catch(error => console.log("Chyba Service Workeru:", error));
+  });
+}
+  </script>
 <body>
 <main>
 <h1>ELÁN</h1>
