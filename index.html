@@ -801,7 +801,51 @@ sendButton.onclick = async () => {
 await refreshMessages();
   }
   
-  async function loadMatches(){
+  
+  async function loadWhoLikesMe(){
+  const {data:{user}} = await client.auth.getUser();
+
+  if(!user){
+    alert("Nejdříve se přihlas.");
+    return;
+  }
+
+  const likesList = document.getElementById("likesList");
+  likesList.textContent = "Načítám...";
+
+  const {data:likes, error} = await client
+    .from("likes")
+    .select("user_id")
+    .eq("liked_user_id", user.id);
+
+  if(error){
+    likesList.textContent = "Nepodařilo se načíst lajky: " + error.message;
+    return;
+  }
+
+  if(!likes || likes.length === 0){
+    likesList.textContent = "Zatím tě nikdo neoznačil To se mi líbí. ❤️";
+    return;
+  }
+
+  likesList.innerHTML = "";
+
+  for(const like of likes){
+    const {data:profile, error:profileError} = await client
+      .from("profiles")
+      .select("id, display_name, city")
+      .eq("id", like.user_id)
+      .maybeSingle();
+
+    if(profileError || !profile) continue;
+
+    const card = document.createElement("div");
+    card.textContent = "❤️ " + profile.display_name +
+      (profile.city ? " – " + profile.city : "");
+
+    likesList.appendChild(card);
+  }
+  }async function loadMatches(){
   const {data:{user}} = await client.auth.getUser();
 
   if(!user){
