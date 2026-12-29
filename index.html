@@ -951,7 +951,7 @@ async function loadMatches(){
     card.appendChild(chatButton);
     matchesList.appendChild(card);
   }
-  }async function logout(){
+  async function logout(){
   const {error} = await client.auth.signOut();
   if(error){
     message.textContent = error.message;
