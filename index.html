@@ -848,10 +848,11 @@ await refreshMessages();
     card.textContent = "❤️ " + profile.display_name +
       (profile.city ? " – " + profile.city : "");
 
-    likesList.appendChild(card);
+        likesList.appendChild(card);
   }
-  
-  async function loadConversations(){
+}
+
+async function loadConversations(){
   const {data:{user}} = await client.auth.getUser();
   if(!user){ alert("Nejdříve se přihlas."); return; }
 
