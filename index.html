@@ -850,7 +850,54 @@ await refreshMessages();
 
     likesList.appendChild(card);
   }
-  }async function loadMatches(){
+  
+  async function loadConversations(){
+  const {data:{user}} = await client.auth.getUser();
+  if(!user){ alert("Nejdříve se přihlas."); return; }
+
+  const list = document.getElementById("conversationsList");
+  list.textContent = "Načítám konverzace...";
+
+  const {data:matches, error} = await client
+    .from("matches")
+    .select("id, user1, user2")
+    .or(`user1.eq.${user.id},user2.eq.${user.id}`);
+
+  if(error){
+    list.textContent = "Konverzace se nepodařilo načíst: " + error.message;
+    return;
+  }
+
+  if(!matches || matches.length === 0){
+    list.textContent = "Zatím nemáš žádné konverzace. ❤️";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  for(const match of matches){
+    const otherUserId = match.user1 === user.id ? match.user2 : match.user1;
+
+    const {data:profile} = await client
+      .from("profiles")
+      .select("id, display_name, city")
+      .eq("id", otherUserId)
+      .maybeSingle();
+
+    if(!profile) continue;
+
+    const card = document.createElement("div");
+    card.textContent = "💬 " + profile.display_name +
+      (profile.city ? " – " + profile.city : "");
+
+    const button = document.createElement("button");
+    button.textContent = "Otevřít chat";
+    button.onclick = () => openChat(otherUserId);
+
+    card.appendChild(button);
+    list.appendChild(card);
+  }
+  }}async function loadMatches(){
   const {data:{user}} = await client.auth.getUser();
 
   if(!user){
