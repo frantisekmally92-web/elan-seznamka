@@ -200,7 +200,57 @@ small {
 
 main {
   padding-bottom: 110px;
-}}</style>
+}}/* ELÁN – moderní vzhled profilových karet */
+
+#profilesList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  padding: 12px;
+}
+
+#profilesList > div {
+  background: linear-gradient(145deg, #fff8fb, #ffffff);
+  border: 1px solid #e8c5d2;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(100, 20, 55, 0.12);
+  text-align: center;
+  overflow: hidden;
+}
+
+#profilesList img {
+  width: 145px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #d6ad69;
+  margin: 8px auto 16px;
+  display: block;
+}
+
+#profilesList h3 {
+  color: #751b42;
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+#profilesList p {
+  color: #65404f;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+#profilesList button {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  margin: 6px;
+  background: #861d4d;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  }</style>
 </head>
   <script>
 if ("serviceWorker" in navigator) {
