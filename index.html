@@ -181,12 +181,28 @@ small {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  background: #fff8f8;
-  border-top: 1px solid #d8b46a;
-  padding: 12px 4px;
+  background: linear-gradient(135deg, #681438, #8b2450);
+  border-top: 2px solid #d8b46a;
+  padding: 13px 4px;
+  padding-bottom: calc(13px + env(safe-area-inset-bottom));
   box-sizing: border-box;
   z-index: 9999;
-  box-shadow: 0 -3px 12px rgba(80, 20, 40, 0.12);
+  box-shadow: 0 -5px 20px rgba(50, 5, 25, 0.3);
+}
+
+.bottom-nav button {
+  background: transparent;
+  border: none;
+  color: #fff8f8;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 5px;
+  border-radius: 12px;
+}
+
+.bottom-nav button:active {
+  background: rgba(255,255,255,0.15);
+  transform: scale(0.95);
 }
 
 .bottom-nav button {
