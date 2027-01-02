@@ -643,7 +643,10 @@ const filteredProfiles = profiles.filter(profile => {
   const cityMatch = !cityFilter ||
     (profile.city || "").toLowerCase().includes(cityFilter);
 
-  return cityMatch && age >= minAge && age <= maxAge;
+  return cityMatch &&
+  age >= minAge &&
+  age <= maxAge &&
+  !blockedIds.has(profile.id);
 });
 
  
