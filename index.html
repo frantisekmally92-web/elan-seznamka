@@ -1248,7 +1248,78 @@ client.auth.onAuthStateChange(() => {
   checkAdminAccess();
 });
 
-checkAdminAccess();</script>
+checkAdminAccess();async function loadBlockedUsers() {
+  const list = document.getElementById("adminBlockedList");
+  list.textContent = "Načítám blokované účty...";
+
+  const { data: isAdmin, error: adminError } =
+    await client.rpc("is_admin");
+
+  if (adminError || isAdmin !== true) {
+    list.textContent = "Nemáš administrátorské oprávnění.";
+    return;
+  }
+
+  const { data, error } =
+    await client.rpc("get_admin_blocked_users");
+
+  if (error) {
+    list.textContent = "Chyba: " + error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent = "Žádné globálně blokované účty.";
+    return;
+  }
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.style.padding = "12px";
+    card.style.margin = "10px 0";
+    card.style.border = "1px solid #ccc";
+    card.style.borderRadius = "10px";
+
+    const userId = document.createElement("p");
+    userId.textContent = "ID účtu: " + item.user_id;
+
+    const date = document.createElement("p");
+    date.textContent = "Blokováno: " +
+      new Date(item.blocked_at).toLocaleString("cs-CZ");
+
+    const button = document.createElement("button");
+    button.textContent = "🔓 Odblokovat účet";
+
+    button.onclick = async () => {
+      if (!confirm("Opravdu chceš tento účet odblokovat?")) {
+        return;
+      }
+
+      const { data: result, error: unblockError } =
+        await client.rpc("unblock_admin_user", {
+          target_user_id: item.user_id
+        });
+
+      if (unblockError) {
+        alert("Odblokování se nezdařilo: " + unblockError.message);
+        return;
+      }
+
+      if (result !== true) {
+        alert("Účet nebyl nalezen v seznamu blokovaných.");
+        return;
+      }
+
+      alert("Účet byl odblokován.");
+      await loadBlockedUsers();
+    };
+
+    card.append(userId, date, button);
+    list.appendChild(card);
+  });
+}</script>
 
 <section id="adminPanel" style="display:none; padding:20px;">
   <h2>🛡️ Administrace ELÁN</h2>
