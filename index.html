@@ -715,6 +715,29 @@ card.appendChild(likeButton);
 chatButton.textContent = "💬 Napsat zprávu";
 chatButton.onclick = () => openChat(profile.id);
 card.appendChild(chatButton);
+      const blockButton = document.createElement("button");
+blockButton.textContent = "🚫 Blokovat uživatele";
+
+blockButton.onclick = async () => {
+  if (!confirm("Opravdu chceš tohoto uživatele zablokovat?")) return;
+
+  const {error} = await client
+    .from("blocks")
+    .insert({
+      user_id: user.id,
+      blocked_user_id: profile.id
+    });
+
+  if (error) {
+    alert("Blokování se nezdařilo: " + error.message);
+    return;
+  }
+
+  alert("Uživatel byl zablokován.");
+  await loadProfiles();
+};
+
+card.appendChild(blockButton);
     profilesList.appendChild(card);
   
     
