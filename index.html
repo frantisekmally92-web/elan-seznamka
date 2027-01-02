@@ -738,6 +738,33 @@ blockButton.onclick = async () => {
 };
 
 card.appendChild(blockButton);
+      const reportButton = document.createElement("button");
+reportButton.textContent = "🚩 Nahlásit profil";
+
+reportButton.onclick = async () => {
+  const reason = prompt(
+    "Proč chceš tento profil nahlásit?"
+  );
+
+  if (!reason || !reason.trim()) return;
+
+  const {error} = await client
+    .from("reports")
+    .insert({
+      reporter_id: user.id,
+      reported_user_id: profile.id,
+      reason: reason.trim()
+    });
+
+  if (error) {
+    alert("Nahlášení se nezdařilo: " + error.message);
+    return;
+  }
+
+  alert("Děkujeme. Nahlášení bylo odesláno. ❤️");
+};
+
+card.appendChild(reportButton);
     profilesList.appendChild(card);
   
     
