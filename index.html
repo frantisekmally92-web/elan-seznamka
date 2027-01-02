@@ -398,6 +398,53 @@ main {
   content: "⚑";
   color: white;
   font-size: 24px;
+}/* ELÁN – listování profily */
+
+#profilesList {
+  display: flex !important;
+  flex-direction: row;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0 !important;
+  scrollbar-width: none;
+}
+
+#profilesList::-webkit-scrollbar {
+  display: none;
+}
+
+#profilesList > div {
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 !important;
+  scroll-snap-align: center;
+}
+
+#profilesList > .profile-prev,
+#profilesList > .profile-next {
+  position: fixed;
+  top: 50%;
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #d6ad69;
+  background: #681438;
+  color: white;
+  font-size: 30px;
+  line-height: 30px;
+}
+
+#profilesList > .profile-prev {
+  left: 12px;
+}
+
+#profilesList > .profile-next {
+  right: 12px;
 }</style>
 </head>
   <script>
