@@ -604,6 +604,19 @@ async function loadProfilePhoto(){
   }
 
   profilesList.replaceChildren();
+    const {data:myBlocks, error:blockError} = await client
+  .from("blocks")
+  .select("blocked_user_id")
+  .eq("user_id", user.id);
+
+if(blockError){
+  profilesList.textContent = "Chyba blokování: " + blockError.message;
+  return;
+}
+
+const blockedIds = new Set(
+  (myBlocks || []).map(block => block.blocked_user_id)
+);
 
   if(!profiles || profiles.length === 0){
     profilesList.textContent = "Zatím tu nejsou žádné další profily.";
