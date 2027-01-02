@@ -1321,6 +1321,63 @@ userId.textContent = "ID účtu: " + item.user_id;
     card.append(userName, userId, date, button);
     list.appendChild(card);
   });
+}async function adminSearchUsers() {
+  const input = document.getElementById("adminSearchInput");
+  const results = document.getElementById("adminSearchResults");
+
+  const searchText = input.value.trim();
+
+  if (!searchText) {
+    results.textContent = "Zadej jméno nebo e-mail.";
+    return;
+  }
+
+  results.textContent = "Vyhledávám...";
+
+  const { data: isAdmin, error: adminError } =
+    await client.rpc("is_admin");
+
+  if (adminError || isAdmin !== true) {
+    results.textContent = "Nemáš administrátorské oprávnění.";
+    return;
+  }
+
+  const { data, error } = await client.rpc(
+    "admin_search_users",
+    { search_text: searchText }
+  );
+
+  if (error) {
+    results.textContent = "Chyba: " + error.message;
+    return;
+  }
+
+  results.replaceChildren();
+
+  if (!data || data.length === 0) {
+    results.textContent = "Žádní uživatelé nenalezeni.";
+    return;
+  }
+
+  data.forEach(user => {
+    const card = document.createElement("div");
+    card.style.padding = "12px";
+    card.style.margin = "10px 0";
+    card.style.border = "1px solid #ccc";
+    card.style.borderRadius = "10px";
+
+    const name = document.createElement("p");
+    name.textContent = "Jméno: " + (user.display_name || "Bez jména");
+
+    const email = document.createElement("p");
+    email.textContent = "E-mail: " + (user.email || "Neuveden");
+
+    const id = document.createElement("p");
+    id.textContent = "ID: " + user.user_id;
+
+    card.append(name, email, id);
+    results.appendChild(card);
+  });
 }</script>
 
 <section id="adminPanel" style="display:none; padding:20px;">
