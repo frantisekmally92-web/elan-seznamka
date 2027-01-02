@@ -1156,7 +1156,76 @@ client.auth.getSession().then(({data})=>{
 });
   loadUnreadCount();
 setInterval(loadUnreadCount, 10000);
-</script>
+
+async function checkAdminAccess() {
+  const panel = document.getElementById("adminPanel");
+
+  const { data, error } = await client.rpc("is_admin");
+
+  if (error || data !== true) {
+    panel.style.display = "none";
+    return;
+  }
+
+  panel.style.display = "block";
+}
+
+async function loadAdminReports() {
+  const list = document.getElementById("adminReportsList");
+  list.textContent = "Načítám nahlášení...";
+
+  const { data: isAdmin, error: adminError } =
+    await client.rpc("is_admin");
+
+  if (adminError || isAdmin !== true) {
+    list.textContent = "Nemáš oprávnění.";
+    return;
+  }
+
+  const { data, error } = await client
+    .from("reports")
+    .select("id, reporter_id, reported_user_id, reason, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Chyba: " + error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent = "Zatím žádná nahlášení.";
+    return;
+  }
+
+  data.forEach(report => {
+    const card = document.createElement("div");
+    card.style.padding = "12px";
+    card.style.margin = "10px 0";
+    card.style.border = "1px solid #ccc";
+    card.style.borderRadius = "10px";
+
+    const reason = document.createElement("p");
+    reason.textContent = "Důvod: " + report.reason;
+
+    const reported = document.createElement("p");
+    reported.textContent = "Nahlášený účet: " + report.reported_user_id;
+
+    const date = document.createElement("p");
+    date.textContent = "Datum: " +
+      new Date(report.created_at).toLocaleString("cs-CZ");
+
+    card.append(reason, reported, date);
+    list.appendChild(card);
+  });
+}
+
+client.auth.onAuthStateChange(() => {
+  checkAdminAccess();
+});
+
+checkAdminAccess();</script>
 
 <section id="adminPanel" style="display:none; padding:20px;">
   <h2>🛡️ Administrace ELÁN</h2>
