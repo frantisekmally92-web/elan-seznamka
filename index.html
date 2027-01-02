@@ -338,94 +338,66 @@ main {
   margin: 5px 2px;
 }/* ELÁN – spodní plovoucí ovládání */
 
+/* ELÁN – tlačítka dole pod profilem */
+
+#profilesList > div {
+  padding: 18px 18px 105px !important;
+}
+
 #profilesList > div > button {
   position: absolute !important;
   z-index: 5 !important;
-  bottom: 22px;
-  width: 48px;
-  height: 48px;
+  bottom: 22px !important;
+  height: 46px;
+  width: 46px;
   padding: 0 !important;
   border-radius: 50% !important;
   background: #861d4d;
   border: 2px solid #d6ad69 !important;
   color: transparent !important;
   font-size: 0 !important;
+  transform: translateX(-50%);
 }
 
-/* ❤️ To se mi líbí */
+/* Blokovat */
+#profilesList > div > button:nth-last-child(2) {
+  left: calc(50% - 96px);
+}
+#profilesList > div > button:nth-last-child(2)::after {
+  content: "🚫";
+  font-size: 20px;
+}
+
+/* To se mi líbí */
 #profilesList > div > button:nth-last-child(4) {
   left: 50%;
-  transform: translateX(-50%);
-  width: 66px;
-  height: 66px;
+  width: 62px;
+  height: 62px;
+  bottom: 14px !important;
 }
-
 #profilesList > div > button:nth-last-child(4)::after {
   content: "♥";
   color: white;
   font-size: 36px;
 }
 
-/* 💬 Zpráva */
+/* Zpráva */
 #profilesList > div > button:nth-last-child(3) {
-  left: calc(50% + 45px);
+  left: calc(50% + 48px);
 }
-
 #profilesList > div > button:nth-last-child(3)::after {
   content: "💬";
   font-size: 21px;
 }
 
-/* 🚫 Blokování */
-#profilesList > div > button:nth-last-child(2) {
-  left: 18px;
-}
-
-#profilesList > div > button:nth-last-child(2)::after {
-  content: "🚫";
-  font-size: 20px;
-}
-
-/* 🚩 Nahlášení */
+/* Nahlásit */
 #profilesList > div > button:nth-last-child(1) {
-  right: 18px;
+  left: calc(50% + 100px);
 }
-
 #profilesList > div > button:nth-last-child(1)::after {
   content: "⚑";
   color: white;
   font-size: 24px;
-}/* ELÁN – téměř celá obrazovka */
-
-#profilesList > div {
-  height: 82vh !important;
-  min-height: 580px;
-  max-height: 850px;
-  position: relative;
-  padding: 18px !important;
-}
-
-/* Text profilu dole */
-#profilesList > div h3 {
-  margin-top: auto !important;
-  padding-top: 20px;
-  font-size: 30px !important;
-  text-shadow: 0 2px 8px #000;
-}
-
-#profilesList > div p {
-  margin: 4px 0;
-  text-shadow: 0 2px 6px #000;
-}
-
-/* Tlačítka úplně dole */
-#profilesList > div > button {
-  bottom: 18px !important;
-}
-
-/* Více místa pro text nad tlačítky */
-#profilesList > div > button:nth-last-child(4) {
-  bottom: 18px !important;
 }</style>
 </head>
   <script>
