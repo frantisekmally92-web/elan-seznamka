@@ -323,6 +323,65 @@ main {
   border-radius: 24px;
   padding: 12px;
   margin: 5px 2px;
+}/* ELÁN – spodní plovoucí ovládání */
+
+#profilesList > div > button {
+  position: absolute !important;
+  z-index: 5 !important;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #861d4d;
+  border: 2px solid #d6ad69 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+/* ❤️ To se mi líbí */
+#profilesList > div > button:nth-last-child(4) {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 66px;
+  height: 66px;
+}
+
+#profilesList > div > button:nth-last-child(4)::after {
+  content: "♥";
+  color: white;
+  font-size: 36px;
+}
+
+/* 💬 Zpráva */
+#profilesList > div > button:nth-last-child(3) {
+  left: calc(50% + 45px);
+}
+
+#profilesList > div > button:nth-last-child(3)::after {
+  content: "💬";
+  font-size: 21px;
+}
+
+/* 🚫 Blokování */
+#profilesList > div > button:nth-last-child(2) {
+  left: 18px;
+}
+
+#profilesList > div > button:nth-last-child(2)::after {
+  content: "🚫";
+  font-size: 20px;
+}
+
+/* 🚩 Nahlášení */
+#profilesList > div > button:nth-last-child(1) {
+  right: 18px;
+}
+
+#profilesList > div > button:nth-last-child(1)::after {
+  content: "⚑";
+  color: white;
+  font-size: 24px;
 }</style>
 </head>
   <script>
