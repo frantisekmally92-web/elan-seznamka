@@ -664,7 +664,7 @@ async function editProfile(){
   document.getElementById("editProfile").style.display = "none";
 }
 
-  }async function uploadProfilePhoto(){
+  async function uploadProfilePhoto(){
   alert("Funkce nahrávání se spustila!");
   const {data:{user}, error:userError} = await client.auth.getUser();
   alert("Ověření přihlášení proběhlo.");
