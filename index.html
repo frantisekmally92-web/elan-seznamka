@@ -967,7 +967,31 @@ card.appendChild(reportButton);
   
     
   }
-  }
+  
+    // Ovládání listování profilů
+  const prevButton = document.createElement("button");
+  prevButton.type = "button";
+  prevButton.className = "profile-prev";
+  prevButton.textContent = "‹";
+  prevButton.onclick = () => {
+    profilesList.scrollBy({
+      left: -profilesList.clientWidth,
+      behavior: "smooth"
+    });
+  };
+
+  const nextButton = document.createElement("button");
+  nextButton.type = "button";
+  nextButton.className = "profile-next";
+  nextButton.textContent = "›";
+  nextButton.onclick = () => {
+    profilesList.scrollBy({
+      left: profilesList.clientWidth,
+      behavior: "smooth"
+    });
+  };
+
+  profilesList.append(prevButton, nextButton);}
   
   async function likeProfile(profileId){
   const {data:{user}} = await client.auth.getUser();
