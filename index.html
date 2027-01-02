@@ -1157,6 +1157,16 @@ client.auth.getSession().then(({data})=>{
   loadUnreadCount();
 setInterval(loadUnreadCount, 10000);
 </script>
-</body>
+
+<section id="adminPanel" style="display:none; padding:20px;">
+  <h2>🛡️ Administrace ELÁN</h2>
+  <h3>🚩 Nahlášené profily</h3>
+
+  <button type="button" onclick="loadAdminReports()">
+    Zobrazit nahlášení
+  </button>
+
+  <div id="adminReportsList"></div>
+</section></body>
 </html>
 
