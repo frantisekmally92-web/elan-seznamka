@@ -1216,7 +1216,30 @@ async function loadAdminReports() {
     date.textContent = "Datum: " +
       new Date(report.created_at).toLocaleString("cs-CZ");
 
-    card.append(reason, reported, date);
+    const blockButton = document.createElement("button");
+blockButton.textContent = "🚫 Zablokovat účet";
+
+blockButton.onclick = async () => {
+  if (!confirm("Opravdu chceš tento účet zablokovat pro všechny uživatele?")) {
+    return;
+  }
+
+  const { error } = await client
+    .from("admin_blocked_users")
+    .insert({
+      user_id: report.reported_user_id
+    });
+
+  if (error) {
+    alert("Blokování se nezdařilo: " + error.message);
+    return;
+  }
+
+  alert("Účet byl globálně zablokován.");
+  await loadAdminReports();
+};
+
+card.append(reason, reported, date, blockButton);
     list.appendChild(card);
   });
 }
