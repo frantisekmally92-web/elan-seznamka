@@ -617,10 +617,53 @@ function showAccount(user){
   message.textContent = "";
 }
 
-  function editProfile(){
+  
+async function editProfile(){
+  const {data:{user}, error:userError} = await client.auth.getUser();
+
+  if(userError || !user){
+    message.textContent = "Nejdříve se přihlas.";
+    return;
+  }
+
+  const {data:profile, error} = await client
+    .from("profiles")
+    .select("display_name, birth_date, city, gender, looking_for, bio, photo_url")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if(error){
+    message.textContent = "Chyba načítání profilu: " + error.message;
+    return;
+  }
+
+  if(profile){
+    document.getElementById("profileName").value = profile.display_name || "";
+    document.getElementById("birthDate").value = profile.birth_date || "";
+    document.getElementById("city").value = profile.city || "";
+    document.getElementById("gender").value = profile.gender || "";
+    document.getElementById("lookingFor").value = profile.looking_for || "";
+    document.getElementById("bio").value = profile.bio || "";
+
+    const preview = document.getElementById("profilePreview");
+
+    if(profile.photo_url){
+      const {data:photo} = await client.storage
+        .from("rofile-photos")
+        .createSignedUrl(profile.photo_url, 3600);
+
+      if(photo){
+        preview.src = photo.signedUrl;
+        preview.style.display = "block";
+      }
+    }
+  }
+
   document.getElementById("profileForm").style.display = "block";
   document.getElementById("profileCard").style.display = "none";
   document.getElementById("editProfile").style.display = "none";
+}
+
   }async function uploadProfilePhoto(){
   alert("Funkce nahrávání se spustila!");
   const {data:{user}, error:userError} = await client.auth.getUser();
