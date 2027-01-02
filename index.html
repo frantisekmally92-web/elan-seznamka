@@ -250,7 +250,80 @@ main {
   color: white;
   font-weight: bold;
   font-size: 14px;
-  }</style>
+  }/* ELÁN – fotografie přes celou profilovou kartu */
+
+#profilesList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 10px;
+}
+
+#profilesList > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: clamp(480px, 75vh, 720px);
+  padding: 22px !important;
+  margin: 0 !important;
+  border-radius: 26px !important;
+  overflow: hidden;
+  border: 1px solid #d6ad69 !important;
+  background: linear-gradient(145deg, #751b42, #32101f);
+  box-shadow: 0 8px 28px rgba(80, 10, 40, 0.2);
+}
+
+#profilesList > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(25, 5, 15, 0.25) 55%,
+    rgba(25, 5, 15, 0.92) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+#profilesList > div img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  border-radius: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  z-index: 0;
+}
+
+#profilesList > div > *:not(img) {
+  position: relative;
+  z-index: 2;
+}
+
+#profilesList > div h3 {
+  color: white;
+  font-size: 28px;
+  margin: 12px 0 4px;
+}
+
+#profilesList > div p {
+  color: white;
+  font-size: 15px;
+}
+
+#profilesList > div button {
+  background: #861d4d;
+  color: white;
+  border: 1px solid #d6ad69;
+  border-radius: 24px;
+  padding: 12px;
+  margin: 5px 2px;
+}</style>
 </head>
   <script>
 if ("serviceWorker" in navigator) {
