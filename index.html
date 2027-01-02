@@ -1283,7 +1283,9 @@ checkAdminAccess();async function loadBlockedUsers() {
     card.style.borderRadius = "10px";
 
     const userId = document.createElement("p");
-    userId.textContent = "ID účtu: " + item.user_id;
+    const userName = document.createElement("p");
+userName.textContent = "Jméno: " + (item.display_name || "Bez jména");
+userId.textContent = "ID účtu: " + item.user_id;
 
     const date = document.createElement("p");
     date.textContent = "Blokováno: " +
