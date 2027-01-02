@@ -1325,6 +1325,19 @@ userId.textContent = "ID účtu: " + item.user_id;
 
 <section id="adminPanel" style="display:none; padding:20px;">
   <h2>🛡️ Administrace ELÁN</h2>
+  <h3>🔎 Vyhledávání uživatelů</h3>
+
+<input
+  type="text"
+  id="adminSearchInput"
+  placeholder="Zadej jméno nebo e-mail"
+>
+
+<button type="button" onclick="adminSearchUsers()">
+  Vyhledat uživatele
+</button>
+
+<div id="adminSearchResults"></div>
   <h3>🚩 Nahlášené profily</h3>
 
   <button type="button" onclick="loadAdminReports()">
